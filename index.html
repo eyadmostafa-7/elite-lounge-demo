@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إليت لاونج | صالة بلايستيشن وكافيه فاخرة - العاشر من رمضان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --surface: #141821;
+      --surface-2: #1c2230;
+      --accent: #d4af37;
+      --accent-hover: #e5c352;
+      --text: #f5f7fa;
+      --muted: #9aa3b2;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 13, 18, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .cart-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      transition: border-color 0.2s;
+    }
+
+    .cart-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .badge {
+      background: var(--accent);
+      color: #0b0d12;
+      font-size: 0.75rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 5rem 5% 4rem;
+      text-align: center;
+      background: radial-gradient(circle at top center, rgba(212, 175, 55, 0.14), transparent 60%);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 2rem;
+      font-size: 1.05rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b0d12;
+      border: none;
+      padding: 0.85rem 1.75rem;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.85rem 1.75rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--muted);
+    }
+
+    /* Rooms Grid */
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .room-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .room-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.4);
+    }
+
+    .room-tier {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .room-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .room-specs {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+      list-style: none;
+    }
+
+    .room-specs li {
+      margin-bottom: 0.3rem;
+    }
+
+    .room-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .price span {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* Booking Box */
+    .booking-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--muted);
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--accent);
+    }
+
+    .slots-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .legend {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-left: 4px;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .slot-btn {
+      padding: 0.65rem 0.5rem;
+      border-radius: 10px;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      background: rgba(34, 197, 94, 0.08);
+      color: var(--success);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .slot-btn:hover:not(:disabled) {
+      background: rgba(34, 197, 94, 0.2);
+    }
+
+    .slot-btn.selected {
+      background: var(--accent);
+      color: #0b0d12;
+      border-color: var(--accent);
+    }
+
+    .slot-btn:disabled {
+      border-color: rgba(239, 68, 68, 0.3);
+      background: rgba(239, 68, 68, 0.08);
+      color: var(--danger);
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .booking-summary {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    /* Menu Section */
+    .menu-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0b0d12;
+      border-color: var(--accent);
+    }
+
+    .search-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      min-width: 240px;
+      outline: none;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .menu-card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .menu-cat {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .menu-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .add-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .add-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Slide-over Cart */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 90;
+      display: none;
+    }
+
+    .cart-overlay.open {
+      display: block;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: min(380px, 92vw);
+      height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      z-index: 100;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .cart-item {
+      background: var(--surface-2);
+      padding: 0.75rem;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .cart-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      margin-top: 1rem;
+    }
+
+    .cart-footer input {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.65rem;
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 5%;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links a {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="brand">ELITE LOUNGE</a>
+    <div class="nav-links">
+      <a href="#rooms">الغرف والـ VIP</a>
+      <a href="#booking">احجز ميعادك</a>
+      <a href="#menu">منيو البار</a>
+      <button class="cart-btn" onclick="toggleCart()">
+        سلة الطلبات <span class="badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-tag">العاشر من رمضان • نسخة ديمو تفاعلية</div>
+    <h1>تجربة لعب فاخرة<br>من غير انتظار أو زحمة</h1>
+    <p>احجز غرفتك العادية أو الـ VIP قبل ما تنزل، واطلب مشروباتك وتشوكليتس مباشرة لغرفتك من الموبايل عبر واتساب.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">احجز غرفتك الآن</a>
+      <a href="#menu" class="btn-outline">تصفح منيو البار</a>
+    </div>
+  </header>
+
+  <section id="rooms">
+    <div class="section-header">
+      <h2>الغرف والـ VIP</h2>
+      <p>اختر الغرفة المناسبة لعددكم واضغط احجز عشان تنزل مباشرة في جدول المواعيد</p>
+    </div>
+    <div class="rooms-grid" id="rooms-container"></div>
+  </section>
+
+  <section id="booking">
+    <div class="section-header">
+      <h2>حجز ميعاد ومنع تعارض الحجوزات</h2>
+      <p>نموذج تجريبي يوضح المواعيد المتاحة والمحجوزة لتفادي الـ Double Booking</p>
+    </div>
+
+    <div class="booking-box">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="room-select">اختر الغرفة</label>
+          <select id="room-select" onchange="renderSlots(); updateSummary();"></select>
+        </div>
+        <div class="form-group">
+          <label for="booking-date">التاريخ</label>
+          <input type="date" id="booking-date" onchange="renderSlots();" />
+        </div>
+        <div class="form-group">
+          <label for="hours-select">عدد الساعات</label>
+          <select id="hours-select" onchange="updateSummary();">
+            <option value="1">ساعة واحدة</option>
+            <option value="2" selected>ساعتان</option>
+            <option value="3">3 ساعات</option>
+            <option value="4">4 ساعات</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="customer-name">الاسم</label>
+          <input type="text" id="customer-name" placeholder="مثال: أحمد محمد" />
+        </div>
+      </div>
+
+      <div class="slots-title">
+        <span>اختر ميعاد البداية:</span>
+        <div class="legend">
+          <span><span class="dot" style="background: var(--success);"></span>متاح</span>
+          <span><span class="dot" style="background: var(--danger);"></span>محجوز</span>
+        </div>
+      </div>
+
+      <div class="slots-grid" id="slots-container"></div>
+
+      <div class="booking-summary">
+        <div>
+          <div style="font-size: 0.85rem; color: var(--muted);">الإجمالي التقديري</div>
+          <div class="price" id="booking-total">0 جنيه</div>
+        </div>
+        <button class="btn-primary" onclick="confirmBooking()">تأكيد الحجز عبر واتساب</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu">
+    <div class="section-header">
+      <h2>منيو البار والتشوكليتس</h2>
+      <p>اطلب مشروباتك أو السناكس وتوصلك جوه الغرفة فوراً</p>
+    </div>
+
+    <div class="menu-controls">
+      <div class="tabs" id="menu-tabs"></div>
+      <input type="text" class="search-input" id="menu-search" placeholder="ابحث عن مشروب أو تشوكليت..." oninput="renderMenu()" />
+    </div>
+
+    <div class="menu-grid" id="menu-container"></div>
+  </section>
+
+  <footer>
+    <p>© 2026 إليت لاونج (Elite Lounge) — نموذج ديمو من تصميم Eyad Mostafa | للتواصل: 01070816474</p>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3>سلة طلبات البار</h3>
+      <button class="close-btn" onclick="toggleCart()">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="cart-footer">
+      <input type="text" id="order-room" placeholder="رقم الغرفة أو الاسم (مثال: VIP 1)" />
+      <div style="display:flex; justify-content:space-between; margin-bottom:1rem; font-weight:800;">
+        <span>الإجمالي:</span>
+        <span class="price" id="cart-total">0 جنيه</span>
+      </div>
+      <button class="btn-primary" style="width:100%;" onclick="sendOrder()">إرسال الطلب على واتساب</button>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "201070816474";
+
+    const rooms = [
+      { id: "std-1", tier: "Standard", name: "غرفة 1 (عادية)", price: 60, specs: ["PS5 + شاشة 55 بوصة", "حتى 4 أفراد", "2 دراع أصلي (إضافي +15ج)"] },
+      { id: "std-2", tier: "Standard", name: "غرفة 2 (شِلل)", price: 75, specs: ["PS5 + شاشة 65 بوصة", "حتى 6 أفراد", "كنبة مريحة + تكييف"] },
+      { id: "vip-1", tier: "VIP", name: "VIP 1 (معزولة)", price: 110, specs: ["PS5 + شاشة 65 بوصة 4K", "عزل صوت كامل + إضاءة LED", "حتى 6 أفراد"] },
+      { id: "royal", tier: "Royal VIP", name: "Royal VIP Suite", price: 160, specs: ["PS5 + شاشة 75 بوصة OLED", "سماعات محيطية + جلسة فاخرة", "حتى 10 أفراد"] }
+    ];
+
+    const timeSlots = ["12:00 م", "02:00 م", "04:00 م", "06:00 م", "08:00 م", "10:00 م", "12:00 ص", "02:00 ص"];
+
+    // Simulated booked slots to demo Double Booking prevention
+    const bookedSlots = {
+      "std-1": ["06:00 م", "08:00 م"],
+      "std-2": ["04:00 م"],
+      "vip-1": ["08:00 م", "10:00 م"],
+      "royal": ["10:00 م", "12:00 ص"]
+    };
+
+    const menuItems = [
+      { id: 1, name: "قهوة تركي", cat: "مشروبات ساخنة", price: 25 },
+      { id: 2, name: "كابتشينو / لاتيه", cat: "مشروبات ساخنة", price: 45 },
+      { id: 3, name: "شاي / ينسون", cat: "مشروبات ساخنة", price: 20 },
+      { id: 4, name: "أيس كوفي فانيليا", cat: "مشروبات باردة", price: 50 },
+      { id: 5, name: "موهيتو ليمون نعناع", cat: "مشروبات باردة", price: 45 },
+      { id: 6, name: "ريد بول", cat: "مشروبات باردة", price: 65 },
+      { id: 7, name: "سنيكرز / كيت كات", cat: "تشوكليتس وسناكس", price: 35 },
+      { id: 8, name: "مالتيزرز", cat: "تشوكليتس وسناكس", price: 55 },
+      { id: 9, name: "شيبسي عائلي / ناتشوز", cat: "تشوكليتس وسناكس", price: 30 }
+    ];
+
+    const categories = ["الكل", "مشروبات ساخنة", "مشروبات باردة", "تشوكليتس وسناكس"];
+    let activeCategory = "الكل";
+    let selectedSlot = null;
+    let cart = [];
+
+    function init() {
+      const today = new Date().toISOString().split("T")[0];
+      document.getElementById("booking-date").value = today;
+
+      const roomsContainer = document.getElementById("rooms-container");
+      const roomSelect = document.getElementById("room-select");
+
+      rooms.forEach(room => {
+        roomsContainer.innerHTML += `
+          <div class="room-card">
+            <div>
+              <div class="room-tier">${room.tier}</div>
+              <h3>${room.name}</h3>
+              <ul class="room-specs">
+                ${room.specs.map(s => `<li>• ${s}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="room-footer">
+              <div class="price">${room.price} جنيه <span>/ ساعة</span></div>
+              <button class="btn-outline" style="padding:0.45rem 1rem; font-size:0.85rem;" onclick="chooseRoom('${room.id}')">احجزها</button>
+            </div>
+          </div>
+        `;
+        roomSelect.innerHTML += `<option value="${room.id}">${room.name} — ${room.price}ج/ساعة</option>`;
+      });
+
+      renderTabs();
+      renderSlots();
+      renderMenu();
+      updateSummary();
+    }
+
+    function chooseRoom(roomId) {
+      document.getElementById("room-select").value = roomId;
+      selectedSlot = null;
+      renderSlots();
+      updateSummary();
+      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderSlots() {
+      const roomId = document.getElementById("room-select").value;
+      const container = document.getElementById("slots-container");
+      const booked = bookedSlots[roomId] || [];
+
+      container.innerHTML = timeSlots.map(slot => {
+        const isBooked = booked.includes(slot);
+        const isSelected = selectedSlot === slot && !isBooked;
+        return `
+          <button
+            class="slot-btn ${isSelected ? "selected" : ""}"
+            ${isBooked ? "disabled" : ""}
+            onclick="selectSlot('${slot}')"
+          >
+            ${slot}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectSlot(slot) {
+      selectedSlot = slot;
+      renderSlots();
+    }
+
+    function updateSummary() {
+      const roomId = document.getElementById("room-select").value;
+      const hours = parseInt(document.getElementById("hours-select").value, 10);
+      const room = rooms.find(r => r.id === roomId);
+      const total = room ? room.price * hours : 0;
+      document.getElementById("booking-total").textContent = `${total} جنيه`;
+    }
+
+    function confirmBooking() {
+      const roomId = document.getElementById("room-select").value;
+      const date = document.getElementById("booking-date").value;
+      const hours = document.getElementById("hours-select").value;
+      const name = document.getElementById("customer-name").value.trim();
+
+      if (!selectedSlot) {
+        alert("من فضلك اختر ميعاد بداية متاح أولاً.");
+        return;
+      }
+      if (!name) {
+        alert("من فضلك اكتب اسمك لتأكيد الحجز.");
+        return;
+      }
+
+      const room = rooms.find(r => r.id === roomId);
+      const total = room.price * parseInt(hours, 10);
+
+      // Lock slot locally in demo to simulate double-booking prevention
+      if (!bookedSlots[roomId]) bookedSlots[roomId] = [];
+      bookedSlots[roomId].push(selectedSlot);
+
+      const message = `مرحباً إليت لاونج، عايز أأكد حجز غرفة:%0A- الغرفة: ${room.name}%0A- الاسم: ${name}%0A- التاريخ: ${date}%0A- الساعة: ${selectedSlot}%0A- المدة: ${hours} ساعة%0A- الإجمالي التقديري: ${total} جنيه`;
+
+      selectedSlot = null;
+      renderSlots();
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
+    }
+
+    function renderTabs() {
+      const container = document.getElementById("menu-tabs");
+      container.innerHTML = categories.map(cat => `
+        <button class="tab-btn ${activeCategory === cat ? "active" : ""}" onclick="setCategory('${cat}')">${cat}</button>
+      `).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderTabs();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const q = document.getElementById("menu-search").value.trim().toLowerCase();
+      const container = document.getElementById("menu-container");
+
+      const filtered = menuItems.filter(item => {
+        const matchCat = activeCategory === "الكل" || item.cat === activeCategory;
+        const matchQ = item.name.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      container.innerHTML = filtered.map(item => `
+        <div class="menu-card">
+          <div>
+            <h4>${item.name}</h4>
+            <div class="menu-cat">${item.cat}</div>
+          </div>
+          <div class="menu-bottom">
+            <div class="price">${item.price} جنيه</div>
+            <button class="add-btn" onclick="addToCart(${item.id})">+ إضافة</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const item = menuItems.find(m => m.id === id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...item, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((acc, i) => acc + i.qty, 0);
+      const total = cart.reduce((acc, i) => acc + i.qty * i.price, 0);
+      document.getElementById("cart-count").textContent = count;
+      document.getElementById("cart-total").textContent = `${total} جنيه`;
+
+      const container = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="color:var(--muted); text-align:center; margin-top:2rem;">السلة فارغة حالياً</p>`;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight:700; font-size:0.95rem;">${item.name}</div>
+            <div style="color:var(--accent); font-size:0.85rem;">${item.price * item.qty} جنيه</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart() {
+      document.getElementById("cart-overlay").classList.toggle("open");
+      document.getElementById("cart-drawer").classList.toggle("open");
+    }
+
+    function sendOrder() {
+      if (cart.length === 0) {
+        alert("أضف مشروبات أو سناكس للسلة أولاً.");
+        return;
+      }
+      const room = document.getElementById("order-room").value.trim() || "غير محدد";
+      const total = cart.reduce((acc, i) => acc + i.qty * i.price, 0);
+      const lines = cart.map(i => `- ${i.name} × ${i.qty} = ${i.qty * i.price}ج`).join("%0A");
+      const msg = `طلب جديد من منيو البار:%0Aالغرفة/الاسم: ${room}%0A${lines}%0Aالإجمالي: ${total} جنيه`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    }
+
+    init();
+  </script>
+</body>
+</html>
