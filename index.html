@@ -464,6 +464,7 @@
       cursor: pointer;
       font-weight: 700;
       font-size: 0.9rem;
+      transition: all 0.2s ease;
     }
 
     .tab-btn.active {
@@ -484,7 +485,7 @@
 
     .menu-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 1.25rem;
     }
 
@@ -492,15 +493,48 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 1.25rem;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(212, 175, 55, 0.45);
+    }
+
+    .menu-img-wrap {
+      width: 100%;
+      height: 160px;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+
+    .menu-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .menu-card:hover .menu-img {
+      transform: scale(1.05);
+    }
+
+    .menu-body {
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
       justify-content: space-between;
     }
 
     .menu-card h4 {
       font-size: 1.05rem;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.2rem;
     }
 
     .menu-cat {
@@ -513,22 +547,63 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.5rem;
     }
 
     .add-btn {
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 0.4rem 0.9rem;
-      border-radius: 8px;
+      padding: 0.45rem 0.95rem;
+      border-radius: 10px;
       cursor: pointer;
       font-weight: 700;
       font-size: 0.85rem;
+      transition: all 0.2s ease;
     }
 
     .add-btn:hover {
       border-color: var(--accent);
       color: var(--accent);
+    }
+
+    /* Inline Qty Stepper (Lillo Store style) */
+    .card-qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 0.2rem 0.35rem;
+    }
+
+    .stepper-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #0b0d12;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.15s ease;
+    }
+
+    .stepper-btn:hover {
+      opacity: 0.88;
+    }
+
+    .stepper-count {
+      min-width: 20px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--text);
     }
 
     .cart-overlay {
@@ -744,13 +819,13 @@
 
   <section id="menu">
     <div class="section-header">
-      <h2 data-i18n="menuTitle">منيو البار والتشوكليتس</h2>
+      <h2 data-i18n="menuTitle">السناكس والمشروبات</h2>
       <p data-i18n="menuDesc">اطلب مشروباتك أو السناكس وتوصلك جوه الغرفة فوراً</p>
     </div>
 
     <div class="menu-controls">
       <div class="tabs" id="menu-tabs"></div>
-      <input type="text" class="search-input" id="menu-search" data-i18n-placeholder="searchPh" placeholder="ابحث عن مشروب أو تشوكليت..." />
+      <input type="text" class="search-input" id="menu-search" data-i18n-placeholder="searchPh" placeholder="ابحث عن مشروب أو سناكس..." />
     </div>
 
     <div class="menu-grid" id="menu-container"></div>
@@ -784,7 +859,7 @@
       ar: {
         navRooms: "الغرف والـ VIP",
         navBooking: "احجز ميعادك",
-        navMenu: "منيو البار",
+        navMenu: "السناكس والمشروبات",
         cartBtn: "سلة الطلبات",
         themeToLight: "☀️ Light",
         themeToDark: "🌙 Dark",
@@ -793,7 +868,7 @@
         heroTitle: "تجربة لعب فاخرة<br>من غير انتظار أو زحمة",
         heroDesc: "احجز غرفتك العادية أو الـ VIP قبل ما تنزل، واطلب مشروباتك وتشوكليتس مباشرة لغرفتك من الموبايل عبر واتساب.",
         heroCta: "احجز غرفتك الآن",
-        heroMenu: "تصفح منيو البار",
+        heroMenu: "تصفح السناكس والمشروبات",
         roomsTitle: "الغرف والـ VIP",
         roomsDesc: "اختر الغرفة المناسبة لعددكم واضغط احجز عشان تنزل مباشرة في جدول المواعيد",
         bookRoom: "احجزها",
@@ -815,9 +890,9 @@
         booked: "محجوز",
         estTotal: "الإجمالي التقديري",
         confirmBooking: "تأكيد الحجز عبر واتساب",
-        menuTitle: "منيو البار والتشوكليتس",
+        menuTitle: "السناكس والمشروبات",
         menuDesc: "اطلب مشروباتك أو السناكس وتوصلك جوه الغرفة فوراً",
-        searchPh: "ابحث عن مشروب أو تشوكليت...",
+        searchPh: "ابحث عن مشروب أو سناكس...",
         addBtn: "+ إضافة",
         cartTitle: "سلة طلبات البار",
         emptyCart: "السلة فارغة حالياً",
@@ -832,7 +907,7 @@
       en: {
         navRooms: "Rooms & VIP",
         navBooking: "Book a Slot",
-        navMenu: "Bar Menu",
+        navMenu: "Snacks & Drinks",
         cartBtn: "Order Cart",
         themeToLight: "☀️ Light",
         themeToDark: "🌙 Dark",
@@ -841,7 +916,7 @@
         heroTitle: "Luxury Gaming Lounge<br>Zero Wait, Zero Hassle",
         heroDesc: "Reserve a standard or VIP room before arriving, and order drinks or chocolates straight to your room via WhatsApp.",
         heroCta: "Book Your Room",
-        heroMenu: "Browse Bar Menu",
+        heroMenu: "Browse Snacks & Drinks",
         roomsTitle: "Rooms & VIP Suites",
         roomsDesc: "Pick the room that fits your squad and click Book to load it into the schedule",
         bookRoom: "Book",
@@ -863,9 +938,9 @@
         booked: "Booked",
         estTotal: "Estimated Total",
         confirmBooking: "Confirm via WhatsApp",
-        menuTitle: "Bar Menu & Chocolates",
+        menuTitle: "Snacks & Drinks",
         menuDesc: "Order drinks or snacks delivered directly to your room",
-        searchPh: "Search drinks or chocolates...",
+        searchPh: "Search drinks or snacks...",
         addBtn: "+ Add",
         cartTitle: "Bar Order Cart",
         emptyCart: "Your cart is currently empty",
@@ -941,22 +1016,76 @@
     };
 
     const menuItems = [
-      { id: 1, name: { ar: "قهوة تركي", en: "Turkish Coffee" }, cat: "hot", price: 25 },
-      { id: 2, name: { ar: "كابتشينو / لاتيه", en: "Cappuccino / Latte" }, cat: "hot", price: 45 },
-      { id: 3, name: { ar: "شاي / ينسون", en: "Tea / Anise" }, cat: "hot", price: 20 },
-      { id: 4, name: { ar: "أيس كوفي فانيليا", en: "Vanilla Iced Coffee" }, cat: "cold", price: 50 },
-      { id: 5, name: { ar: "موهيتو ليمون نعناع", en: "Mint Lemon Mojito" }, cat: "cold", price: 45 },
-      { id: 6, name: { ar: "ريد بول", en: "Red Bull" }, cat: "cold", price: 65 },
-      { id: 7, name: { ar: "سنيكرز / كيت كات", en: "Snickers / KitKat" }, cat: "snacks", price: 35 },
-      { id: 8, name: { ar: "مالتيزرز", en: "Maltesers" }, cat: "snacks", price: 55 },
-      { id: 9, name: { ar: "شيبسي عائلي / ناتشوز", en: "Family Chips / Nachos" }, cat: "snacks", price: 30 }
+      {
+        id: 1,
+        name: { ar: "قهوة تركي", en: "Turkish Coffee" },
+        cat: "hot",
+        price: 25,
+        img: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 2,
+        name: { ar: "كابتشينو / لاتيه", en: "Cappuccino / Latte" },
+        cat: "hot",
+        price: 45,
+        img: "https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 3,
+        name: { ar: "شاي / ينسون", en: "Tea / Anise" },
+        cat: "hot",
+        price: 20,
+        img: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 4,
+        name: { ar: "أيس كوفي فانيليا", en: "Vanilla Iced Coffee" },
+        cat: "cold",
+        price: 50,
+        img: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 5,
+        name: { ar: "موهيتو ليمون نعناع", en: "Mint Lemon Mojito" },
+        cat: "cold",
+        price: 45,
+        img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 6,
+        name: { ar: "ريد بول", en: "Red Bull" },
+        cat: "cold",
+        price: 65,
+        img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 7,
+        name: { ar: "سنيكرز / كيت كات", en: "Snickers / KitKat" },
+        cat: "snacks",
+        price: 35,
+        img: "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 8,
+        name: { ar: "مالتيزرز", en: "Maltesers" },
+        cat: "snacks",
+        price: 55,
+        img: "https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 9,
+        name: { ar: "شيبسي عائلي / ناتشوز", en: "Family Chips / Nachos" },
+        cat: "snacks",
+        price: 30,
+        img: "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=600&q=80"
+      }
     ];
 
     const categories = [
       { key: "all", ar: "الكل", en: "All" },
-      { key: "hot", ar: "مشروبات ساخنة", en: "Hot Drinks" },
-      { key: "cold", ar: "مشروبات باردة", en: "Cold Drinks" },
-      { key: "snacks", ar: "تشوكليتس وسناكس", en: "Chocolates & Snacks" }
+      { key: "snacks", ar: "السناكس", en: "Snacks" },
+      { key: "cold", ar: "المشروبات الباردة", en: "Cold Drinks" },
+      { key: "hot", ar: "المشروبات الساخنة", en: "Hot Drinks" }
     ];
 
     let currentLang = "ar";
@@ -1150,15 +1279,31 @@
 
       container.innerHTML = filtered.map(item => {
         const catObj = categories.find(c => c.key === item.cat);
+        const cartItem = cart.find(c => c.id === item.id);
+        const actionHtml = cartItem
+          ? `
+            <div class="card-qty-stepper">
+              <button type="button" class="stepper-btn" data-card-qty="${item.id}" data-delta="-1">−</button>
+              <span class="stepper-count">${cartItem.qty}</span>
+              <button type="button" class="stepper-btn" data-card-qty="${item.id}" data-delta="1">+</button>
+            </div>
+          `
+          : `<button type="button" class="add-btn" data-add="${item.id}">${t.addBtn}</button>`;
+
         return `
           <div class="menu-card">
-            <div>
-              <h4>${item.name[currentLang]}</h4>
-              <div class="menu-cat">${catObj ? catObj[currentLang] : ""}</div>
+            <div class="menu-img-wrap">
+              <img class="menu-img" src="${item.img}" alt="${item.name[currentLang]}" loading="lazy" />
             </div>
-            <div class="menu-bottom">
-              <div class="price">${item.price} ${t.currency}</div>
-              <button type="button" class="add-btn" data-add="${item.id}">${t.addBtn}</button>
+            <div class="menu-body">
+              <div>
+                <h4>${item.name[currentLang]}</h4>
+                <div class="menu-cat">${catObj ? catObj[currentLang] : ""}</div>
+              </div>
+              <div class="menu-bottom">
+                <div class="price">${item.price} ${t.currency}</div>
+                ${actionHtml}
+              </div>
             </div>
           </div>
         `;
@@ -1166,6 +1311,12 @@
 
       container.querySelectorAll("[data-add]").forEach(btn => {
         btn.addEventListener("click", () => addToCart(parseInt(btn.getAttribute("data-add"), 10)));
+      });
+
+      container.querySelectorAll("[data-card-qty]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          changeQty(parseInt(btn.getAttribute("data-card-qty"), 10), parseInt(btn.getAttribute("data-delta"), 10));
+        });
       });
     }
 
@@ -1178,6 +1329,7 @@
         cart.push({ ...item, qty: 1 });
       }
       updateCartUI();
+      renderMenu();
     }
 
     function changeQty(id, delta) {
@@ -1186,6 +1338,7 @@
       cart[idx].qty += delta;
       if (cart[idx].qty <= 0) cart.splice(idx, 1);
       updateCartUI();
+      renderMenu();
     }
 
     function updateCartUI() {
@@ -1208,7 +1361,7 @@
             <div style="color:var(--accent); font-size:0.85rem;">${item.price * item.qty} ${t.currency}</div>
           </div>
           <div class="qty-controls">
-            <button type="button" class="qty-btn" data-qty-id="${item.id}" data-delta="-1">-</button>
+            <button type="button" class="qty-btn" data-qty-id="${item.id}" data-delta="-1">−</button>
             <span>${item.qty}</span>
             <button type="button" class="qty-btn" data-qty-id="${item.id}" data-delta="1">+</button>
           </div>
