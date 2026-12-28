@@ -19,6 +19,23 @@
       --success: #22c55e;
       --danger: #ef4444;
       --border: rgba(255, 255, 255, 0.08);
+      --nav-bg: rgba(11, 13, 18, 0.85);
+      --overlay: rgba(0, 0, 0, 0.65);
+    }
+
+    body.light-mode {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-2: #ece8df;
+      --accent: #a67c1e;
+      --accent-hover: #8c6614;
+      --text: #161922;
+      --muted: #5a6270;
+      --success: #15803d;
+      --danger: #dc2626;
+      --border: rgba(22, 25, 34, 0.12);
+      --nav-bg: rgba(246, 244, 239, 0.88);
+      --overlay: rgba(15, 18, 25, 0.45);
     }
 
     * {
@@ -37,46 +54,73 @@
       color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Navbar */
     nav {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 13, 18, 0.85);
+      background: var(--nav-bg);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 1rem 5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.75rem;
     }
 
     .brand {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 800;
       color: var(--accent);
       letter-spacing: 0.5px;
       text-decoration: none;
+      white-space: nowrap;
     }
 
     .nav-links {
       display: flex;
-      gap: 1.5rem;
+      gap: 1.25rem;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .nav-links a {
       color: var(--text);
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       transition: color 0.2s;
     }
 
     .nav-links a:hover {
       color: var(--accent);
+    }
+
+    .utility-controls {
+      display: flex;
+      gap: 0.45rem;
+      align-items: center;
+    }
+
+    .util-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.82rem;
+      transition: border-color 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .util-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
     }
 
     .cart-btn {
@@ -90,7 +134,9 @@
       align-items: center;
       gap: 0.5rem;
       font-weight: 700;
+      font-size: 0.88rem;
       transition: border-color 0.2s;
+      white-space: nowrap;
     }
 
     .cart-btn:hover {
@@ -106,18 +152,17 @@
       font-weight: 800;
     }
 
-    /* Hero */
     .hero {
       padding: 5rem 5% 4rem;
       text-align: center;
-      background: radial-gradient(circle at top center, rgba(212, 175, 55, 0.14), transparent 60%);
+      background: radial-gradient(circle at top center, rgba(212, 175, 55, 0.16), transparent 60%);
     }
 
     .hero-tag {
       display: inline-block;
-      background: rgba(212, 175, 55, 0.12);
+      background: rgba(212, 175, 55, 0.14);
       color: var(--accent);
-      border: 1px solid rgba(212, 175, 55, 0.3);
+      border: 1px solid rgba(212, 175, 55, 0.32);
       padding: 0.35rem 1rem;
       border-radius: 999px;
       font-size: 0.85rem;
@@ -181,7 +226,6 @@
       border-color: var(--accent);
     }
 
-    /* Sections */
     section {
       padding: 4rem 5%;
       max-width: 1200px;
@@ -203,7 +247,6 @@
       color: var(--muted);
     }
 
-    /* Rooms Grid */
     .rooms-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -223,7 +266,7 @@
 
     .room-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(212, 175, 55, 0.4);
+      border-color: rgba(212, 175, 55, 0.45);
     }
 
     .room-tier {
@@ -270,7 +313,6 @@
       font-weight: 400;
     }
 
-    /* Booking Box */
     .booking-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -335,12 +377,12 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      margin-left: 4px;
+      margin-inline-end: 4px;
     }
 
     .slots-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
       gap: 0.75rem;
       margin-bottom: 1.5rem;
     }
@@ -386,7 +428,6 @@
       gap: 1rem;
     }
 
-    /* Menu Section */
     .menu-controls {
       display: flex;
       justify-content: space-between;
@@ -478,11 +519,10 @@
       color: var(--accent);
     }
 
-    /* Slide-over Cart */
     .cart-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
+      background: var(--overlay);
       z-index: 90;
       display: none;
     }
@@ -494,17 +534,25 @@
     .cart-drawer {
       position: fixed;
       top: 0;
-      left: 0;
+      inset-inline-start: 0;
       width: min(380px, 92vw);
       height: 100vh;
       background: var(--surface);
-      border-right: 1px solid var(--border);
+      border-inline-end: 1px solid var(--border);
       z-index: 100;
       padding: 1.5rem;
       display: flex;
       flex-direction: column;
       transform: translateX(-100%);
       transition: transform 0.3s ease;
+    }
+
+    html[dir="rtl"] .cart-drawer {
+      transform: translateX(-100%);
+    }
+
+    html[dir="ltr"] .cart-drawer {
+      transform: translateX(-100%);
     }
 
     .cart-drawer.open {
@@ -576,6 +624,7 @@
       padding: 0.65rem;
       border-radius: 8px;
       margin-bottom: 0.75rem;
+      outline: none;
     }
 
     footer {
@@ -586,7 +635,7 @@
       font-size: 0.9rem;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 780px) {
       .nav-links a {
         display: none;
       }
@@ -598,69 +647,74 @@
   <nav>
     <a href="#" class="brand">ELITE LOUNGE</a>
     <div class="nav-links">
-      <a href="#rooms">الغرف والـ VIP</a>
-      <a href="#booking">احجز ميعادك</a>
-      <a href="#menu">منيو البار</a>
+      <a href="#rooms" data-i18n="navRooms">الغرف والـ VIP</a>
+      <a href="#booking" data-i18n="navBooking">احجز ميعادك</a>
+      <a href="#menu" data-i18n="navMenu">منيو البار</a>
+      <div class="utility-controls">
+        <button class="util-btn" id="theme-toggle" onclick="toggleTheme()">☀️ Light</button>
+        <button class="util-btn" id="lang-toggle" onclick="toggleLang()">EN</button>
+      </div>
       <button class="cart-btn" onclick="toggleCart()">
-        سلة الطلبات <span class="badge" id="cart-count">0</span>
+        <span data-i18n="cartBtn">سلة الطلبات</span>
+        <span class="badge" id="cart-count">0</span>
       </button>
     </div>
   </nav>
 
   <header class="hero">
-    <div class="hero-tag">العاشر من رمضان • نسخة ديمو تفاعلية</div>
-    <h1>تجربة لعب فاخرة<br>من غير انتظار أو زحمة</h1>
-    <p>احجز غرفتك العادية أو الـ VIP قبل ما تنزل، واطلب مشروباتك وتشوكليتس مباشرة لغرفتك من الموبايل عبر واتساب.</p>
+    <div class="hero-tag" data-i18n="heroTag">العاشر من رمضان • نسخة ديمو تفاعلية</div>
+    <h1 data-i18n="heroTitle">تجربة لعب فاخرة<br>من غير انتظار أو زحمة</h1>
+    <p data-i18n="heroDesc">احجز غرفتك العادية أو الـ VIP قبل ما تنزل، واطلب مشروباتك وتشوكليتس مباشرة لغرفتك من الموبايل عبر واتساب.</p>
     <div class="hero-actions">
-      <a href="#booking" class="btn-primary">احجز غرفتك الآن</a>
-      <a href="#menu" class="btn-outline">تصفح منيو البار</a>
+      <a href="#booking" class="btn-primary" data-i18n="heroCta">احجز غرفتك الآن</a>
+      <a href="#menu" class="btn-outline" data-i18n="heroMenu">تصفح منيو البار</a>
     </div>
   </header>
 
   <section id="rooms">
     <div class="section-header">
-      <h2>الغرف والـ VIP</h2>
-      <p>اختر الغرفة المناسبة لعددكم واضغط احجز عشان تنزل مباشرة في جدول المواعيد</p>
+      <h2 data-i18n="roomsTitle">الغرف والـ VIP</h2>
+      <p data-i18n="roomsDesc">اختر الغرفة المناسبة لعددكم واضغط احجز عشان تنزل مباشرة في جدول المواعيد</p>
     </div>
     <div class="rooms-grid" id="rooms-container"></div>
   </section>
 
   <section id="booking">
     <div class="section-header">
-      <h2>حجز ميعاد ومنع تعارض الحجوزات</h2>
-      <p>نموذج تجريبي يوضح المواعيد المتاحة والمحجوزة لتفادي الـ Double Booking</p>
+      <h2 data-i18n="bookingTitle">حجز ميعاد ومنع تعارض الحجوزات</h2>
+      <p data-i18n="bookingDesc">نموذج تجريبي يوضح المواعيد المتاحة والمحجوزة لتفادي الـ Double Booking</p>
     </div>
 
     <div class="booking-box">
       <div class="form-grid">
         <div class="form-group">
-          <label for="room-select">اختر الغرفة</label>
+          <label for="room-select" data-i18n="lblRoom">اختر الغرفة</label>
           <select id="room-select" onchange="renderSlots(); updateSummary();"></select>
         </div>
         <div class="form-group">
-          <label for="booking-date">التاريخ</label>
+          <label for="booking-date" data-i18n="lblDate">التاريخ</label>
           <input type="date" id="booking-date" onchange="renderSlots();" />
         </div>
         <div class="form-group">
-          <label for="hours-select">عدد الساعات</label>
+          <label for="hours-select" data-i18n="lblHours">عدد الساعات</label>
           <select id="hours-select" onchange="updateSummary();">
-            <option value="1">ساعة واحدة</option>
-            <option value="2" selected>ساعتان</option>
-            <option value="3">3 ساعات</option>
-            <option value="4">4 ساعات</option>
+            <option value="1" data-i18n="h1">ساعة واحدة</option>
+            <option value="2" selected data-i18n="h2">ساعتان</option>
+            <option value="3" data-i18n="h3">3 ساعات</option>
+            <option value="4" data-i18n="h4">4 ساعات</option>
           </select>
         </div>
         <div class="form-group">
-          <label for="customer-name">الاسم</label>
-          <input type="text" id="customer-name" placeholder="مثال: أحمد محمد" />
+          <label for="customer-name" data-i18n="lblName">الاسم</label>
+          <input type="text" id="customer-name" data-i18n-placeholder="phName" placeholder="مثال: أحمد محمد" />
         </div>
       </div>
 
       <div class="slots-title">
-        <span>اختر ميعاد البداية:</span>
+        <span data-i18n="slotsLabel">اختر ميعاد البداية:</span>
         <div class="legend">
-          <span><span class="dot" style="background: var(--success);"></span>متاح</span>
-          <span><span class="dot" style="background: var(--danger);"></span>محجوز</span>
+          <span><span class="dot" style="background: var(--success);"></span><span data-i18n="available">متاح</span></span>
+          <span><span class="dot" style="background: var(--danger);"></span><span data-i18n="booked">محجوز</span></span>
         </div>
       </div>
 
@@ -668,117 +722,306 @@
 
       <div class="booking-summary">
         <div>
-          <div style="font-size: 0.85rem; color: var(--muted);">الإجمالي التقديري</div>
+          <div style="font-size: 0.85rem; color: var(--muted);" data-i18n="estTotal">الإجمالي التقديري</div>
           <div class="price" id="booking-total">0 جنيه</div>
         </div>
-        <button class="btn-primary" onclick="confirmBooking()">تأكيد الحجز عبر واتساب</button>
+        <button class="btn-primary" onclick="confirmBooking()" data-i18n="confirmBooking">تأكيد الحجز عبر واتساب</button>
       </div>
     </div>
   </section>
 
   <section id="menu">
     <div class="section-header">
-      <h2>منيو البار والتشوكليتس</h2>
-      <p>اطلب مشروباتك أو السناكس وتوصلك جوه الغرفة فوراً</p>
+      <h2 data-i18n="menuTitle">منيو البار والتشوكليتس</h2>
+      <p data-i18n="menuDesc">اطلب مشروباتك أو السناكس وتوصلك جوه الغرفة فوراً</p>
     </div>
 
     <div class="menu-controls">
       <div class="tabs" id="menu-tabs"></div>
-      <input type="text" class="search-input" id="menu-search" placeholder="ابحث عن مشروب أو تشوكليت..." oninput="renderMenu()" />
+      <input type="text" class="search-input" id="menu-search" data-i18n-placeholder="searchPh" placeholder="ابحث عن مشروب أو تشوكليت..." oninput="renderMenu()" />
     </div>
 
     <div class="menu-grid" id="menu-container"></div>
   </section>
 
   <footer>
-    <p>© 2026 إليت لاونج (Elite Lounge) — نموذج ديمو من تصميم Eyad Mostafa | للتواصل: 01070816474</p>
+    <p data-i18n="footer">© 2026 إليت لاونج (Elite Lounge) — نموذج ديمو من تصميم Eyad Mostafa | للتواصل: 01070816474</p>
   </footer>
 
-  <!-- Cart Drawer -->
   <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
   <div class="cart-drawer" id="cart-drawer">
     <div class="cart-header">
-      <h3>سلة طلبات البار</h3>
+      <h3 data-i18n="cartTitle">سلة طلبات البار</h3>
       <button class="close-btn" onclick="toggleCart()">&times;</button>
     </div>
     <div class="cart-items" id="cart-items"></div>
     <div class="cart-footer">
-      <input type="text" id="order-room" placeholder="رقم الغرفة أو الاسم (مثال: VIP 1)" />
+      <input type="text" id="order-room" data-i18n-placeholder="roomPh" placeholder="رقم الغرفة أو الاسم (مثال: VIP 1)" />
       <div style="display:flex; justify-content:space-between; margin-bottom:1rem; font-weight:800;">
-        <span>الإجمالي:</span>
+        <span data-i18n="totalLbl">الإجمالي:</span>
         <span class="price" id="cart-total">0 جنيه</span>
       </div>
-      <button class="btn-primary" style="width:100%;" onclick="sendOrder()">إرسال الطلب على واتساب</button>
+      <button class="btn-primary" style="width:100%;" onclick="sendOrder()" data-i18n="sendOrder">إرسال الطلب على واتساب</button>
     </div>
   </div>
 
   <script>
     const WHATSAPP_NUMBER = "201070816474";
 
+    const i18n = {
+      ar: {
+        navRooms: "الغرف والـ VIP",
+        navBooking: "احجز ميعادك",
+        navMenu: "منيو البار",
+        cartBtn: "سلة الطلبات",
+        themeToLight: "☀️ Light",
+        themeToDark: "🌙 Dark",
+        langToggle: "EN",
+        heroTag: "العاشر من رمضان • نسخة ديمو تفاعلية",
+        heroTitle: "تجربة لعب فاخرة<br>من غير انتظار أو زحمة",
+        heroDesc: "احجز غرفتك العادية أو الـ VIP قبل ما تنزل، واطلب مشروباتك وتشوكليتس مباشرة لغرفتك من الموبايل عبر واتساب.",
+        heroCta: "احجز غرفتك الآن",
+        heroMenu: "تصفح منيو البار",
+        roomsTitle: "الغرف والـ VIP",
+        roomsDesc: "اختر الغرفة المناسبة لعددكم واضغط احجز عشان تنزل مباشرة في جدول المواعيد",
+        bookRoom: "احجزها",
+        perHour: "/ ساعة",
+        currency: "جنيه",
+        bookingTitle: "حجز ميعاد ومنع تعارض الحجوزات",
+        bookingDesc: "نموذج تجريبي يوضح المواعيد المتاحة والمحجوزة لتفادي الـ Double Booking",
+        lblRoom: "اختر الغرفة",
+        lblDate: "التاريخ",
+        lblHours: "عدد الساعات",
+        h1: "ساعة واحدة",
+        h2: "ساعتان",
+        h3: "3 ساعات",
+        h4: "4 ساعات",
+        lblName: "الاسم",
+        phName: "مثال: أحمد محمد",
+        slotsLabel: "اختر ميعاد البداية:",
+        available: "متاح",
+        booked: "محجوز",
+        estTotal: "الإجمالي التقديري",
+        confirmBooking: "تأكيد الحجز عبر واتساب",
+        menuTitle: "منيو البار والتشوكليتس",
+        menuDesc: "اطلب مشروباتك أو السناكس وتوصلك جوه الغرفة فوراً",
+        searchPh: "ابحث عن مشروب أو تشوكليت...",
+        addBtn: "+ إضافة",
+        cartTitle: "سلة طلبات البار",
+        emptyCart: "السلة فارغة حالياً",
+        roomPh: "رقم الغرفة أو الاسم (مثال: VIP 1)",
+        totalLbl: "الإجمالي:",
+        sendOrder: "إرسال الطلب على واتساب",
+        footer: "© 2026 إليت لاونج (Elite Lounge) — نموذج ديمو من تصميم Eyad Mostafa | للتواصل: 01070816474",
+        alertSlot: "من فضلك اختر ميعاد بداية متاح أولاً.",
+        alertName: "من فضلك اكتب اسمك لتأكيد الحجز.",
+        alertCart: "أضف مشروبات أو سناكس للسلة أولاً."
+      },
+      en: {
+        navRooms: "Rooms & VIP",
+        navBooking: "Book a Slot",
+        navMenu: "Bar Menu",
+        cartBtn: "Order Cart",
+        themeToLight: "☀️ Light",
+        themeToDark: "🌙 Dark",
+        langToggle: "عربي",
+        heroTag: "10th of Ramadan • Interactive Demo",
+        heroTitle: "Luxury Gaming Lounge<br>Zero Wait, Zero Hassle",
+        heroDesc: "Reserve a standard or VIP room before arriving, and order drinks or chocolates straight to your room via WhatsApp.",
+        heroCta: "Book Your Room",
+        heroMenu: "Browse Bar Menu",
+        roomsTitle: "Rooms & VIP Suites",
+        roomsDesc: "Pick the room that fits your squad and click Book to load it into the schedule",
+        bookRoom: "Book",
+        perHour: "/ hr",
+        currency: "EGP",
+        bookingTitle: "Slot Booking & Double-Booking Guard",
+        bookingDesc: "Interactive demo showing available vs. booked slots to prevent collisions",
+        lblRoom: "Select Room",
+        lblDate: "Date",
+        lblHours: "Duration",
+        h1: "1 Hour",
+        h2: "2 Hours",
+        h3: "3 Hours",
+        h4: "4 Hours",
+        lblName: "Your Name",
+        phName: "e.g., Ahmed Mohamed",
+        slotsLabel: "Pick start time:",
+        available: "Available",
+        booked: "Booked",
+        estTotal: "Estimated Total",
+        confirmBooking: "Confirm via WhatsApp",
+        menuTitle: "Bar Menu & Chocolates",
+        menuDesc: "Order drinks or snacks delivered directly to your room",
+        searchPh: "Search drinks or chocolates...",
+        addBtn: "+ Add",
+        cartTitle: "Bar Order Cart",
+        emptyCart: "Your cart is currently empty",
+        roomPh: "Room number or name (e.g., VIP 1)",
+        totalLbl: "Total:",
+        sendOrder: "Send Order via WhatsApp",
+        footer: "© 2026 Elite Lounge — Demo by Eyad Mostafa | Contact: 01070816474",
+        alertSlot: "Please select an available start time first.",
+        alertName: "Please enter your name to confirm the booking.",
+        alertCart: "Add drinks or snacks to the cart first."
+      }
+    };
+
     const rooms = [
-      { id: "std-1", tier: "Standard", name: "غرفة 1 (عادية)", price: 60, specs: ["PS5 + شاشة 55 بوصة", "حتى 4 أفراد", "2 دراع أصلي (إضافي +15ج)"] },
-      { id: "std-2", tier: "Standard", name: "غرفة 2 (شِلل)", price: 75, specs: ["PS5 + شاشة 65 بوصة", "حتى 6 أفراد", "كنبة مريحة + تكييف"] },
-      { id: "vip-1", tier: "VIP", name: "VIP 1 (معزولة)", price: 110, specs: ["PS5 + شاشة 65 بوصة 4K", "عزل صوت كامل + إضاءة LED", "حتى 6 أفراد"] },
-      { id: "royal", tier: "Royal VIP", name: "Royal VIP Suite", price: 160, specs: ["PS5 + شاشة 75 بوصة OLED", "سماعات محيطية + جلسة فاخرة", "حتى 10 أفراد"] }
+      {
+        id: "std-1",
+        tier: { ar: "Standard", en: "Standard" },
+        name: { ar: "غرفة 1 (عادية)", en: "Room 1 (Standard)" },
+        price: 60,
+        specs: {
+          ar: ["PS5 + شاشة 55 بوصة", "حتى 4 أفراد", "2 دراع أصلي (إضافي +15ج)"],
+          en: ["PS5 + 55" TV", "Up to 4 players", "2 OEM controllers (+15 EGP extra)"]
+        }
+      },
+      {
+        id: "std-2",
+        tier: { ar: "Standard", en: "Standard" },
+        name: { ar: "غرفة 2 (شِلل)", en: "Room 2 (Squad)" },
+        price: 75,
+        specs: {
+          ar: ["PS5 + شاشة 65 بوصة", "حتى 6 أفراد", "كنبة مريحة + تكييف"],
+          en: ["PS5 + 65" TV", "Up to 6 players", "Lounge seating + AC"]
+        }
+      },
+      {
+        id: "vip-1",
+        tier: { ar: "VIP", en: "VIP" },
+        name: { ar: "VIP 1 (معزولة)", en: "VIP 1 (Soundproof)" },
+        price: 110,
+        specs: {
+          ar: ["PS5 + شاشة 65 بوصة 4K", "عزل صوت كامل + إضاءة LED", "حتى 6 أفراد"],
+          en: ["PS5 + 65" 4K TV", "Acoustic isolation + LED", "Up to 6 players"]
+        }
+      },
+      {
+        id: "royal",
+        tier: { ar: "Royal VIP", en: "Royal VIP" },
+        name: { ar: "Royal VIP Suite", en: "Royal VIP Suite" },
+        price: 160,
+        specs: {
+          ar: ["PS5 + شاشة 75 بوصة OLED", "سماعات محيطية + جلسة فاخرة", "حتى 10 أفراد"],
+          en: ["PS5 + 75" OLED TV", "Surround audio + VIP lounge", "Up to 10 players"]
+        }
+      }
     ];
 
-    const timeSlots = ["12:00 م", "02:00 م", "04:00 م", "06:00 م", "08:00 م", "10:00 م", "12:00 ص", "02:00 ص"];
+    const timeSlots = [
+      { key: "12:00 PM", ar: "12:00 م", en: "12:00 PM" },
+      { key: "02:00 PM", ar: "02:00 م", en: "02:00 PM" },
+      { key: "04:00 PM", ar: "04:00 م", en: "04:00 PM" },
+      { key: "06:00 PM", ar: "06:00 م", en: "06:00 PM" },
+      { key: "08:00 PM", ar: "08:00 م", en: "08:00 PM" },
+      { key: "10:00 PM", ar: "10:00 م", en: "10:00 PM" },
+      { key: "12:00 AM", ar: "12:00 ص", en: "12:00 AM" },
+      { key: "02:00 AM", ar: "02:00 ص", en: "02:00 AM" }
+    ];
 
-    // Simulated booked slots to demo Double Booking prevention
     const bookedSlots = {
-      "std-1": ["06:00 م", "08:00 م"],
-      "std-2": ["04:00 م"],
-      "vip-1": ["08:00 م", "10:00 م"],
-      "royal": ["10:00 م", "12:00 ص"]
+      "std-1": ["06:00 PM", "08:00 PM"],
+      "std-2": ["04:00 PM"],
+      "vip-1": ["08:00 PM", "10:00 PM"],
+      "royal": ["10:00 PM", "12:00 AM"]
     };
 
     const menuItems = [
-      { id: 1, name: "قهوة تركي", cat: "مشروبات ساخنة", price: 25 },
-      { id: 2, name: "كابتشينو / لاتيه", cat: "مشروبات ساخنة", price: 45 },
-      { id: 3, name: "شاي / ينسون", cat: "مشروبات ساخنة", price: 20 },
-      { id: 4, name: "أيس كوفي فانيليا", cat: "مشروبات باردة", price: 50 },
-      { id: 5, name: "موهيتو ليمون نعناع", cat: "مشروبات باردة", price: 45 },
-      { id: 6, name: "ريد بول", cat: "مشروبات باردة", price: 65 },
-      { id: 7, name: "سنيكرز / كيت كات", cat: "تشوكليتس وسناكس", price: 35 },
-      { id: 8, name: "مالتيزرز", cat: "تشوكليتس وسناكس", price: 55 },
-      { id: 9, name: "شيبسي عائلي / ناتشوز", cat: "تشوكليتس وسناكس", price: 30 }
+      { id: 1, name: { ar: "قهوة تركي", en: "Turkish Coffee" }, cat: "hot", price: 25 },
+      { id: 2, name: { ar: "كابتشينو / لاتيه", en: "Cappuccino / Latte" }, cat: "hot", price: 45 },
+      { id: 3, name: { ar: "شاي / ينسون", en: "Tea / Anise" }, cat: "hot", price: 20 },
+      { id: 4, name: { ar: "أيس كوفي فانيليا", en: "Vanilla Iced Coffee" }, cat: "cold", price: 50 },
+      { id: 5, name: { ar: "موهيتو ليمون نعناع", en: "Mint Lemon Mojito" }, cat: "cold", price: 45 },
+      { id: 6, name: { ar: "ريد بول", en: "Red Bull" }, cat: "cold", price: 65 },
+      { id: 7, name: { ar: "سنيكرز / كيت كات", en: "Snickers / KitKat" }, cat: "snacks", price: 35 },
+      { id: 8, name: { ar: "مالتيزرز", en: "Maltesers" }, cat: "snacks", price: 55 },
+      { id: 9, name: { ar: "شيبسي عائلي / ناتشوز", en: "Family Chips / Nachos" }, cat: "snacks", price: 30 }
     ];
 
-    const categories = ["الكل", "مشروبات ساخنة", "مشروبات باردة", "تشوكليتس وسناكس"];
-    let activeCategory = "الكل";
+    const categories = [
+      { key: "all", ar: "الكل", en: "All" },
+      { key: "hot", ar: "مشروبات ساخنة", en: "Hot Drinks" },
+      { key: "cold", ar: "مشروبات باردة", en: "Cold Drinks" },
+      { key: "snacks", ar: "تشوكليتس وسناكس", en: "Chocolates & Snacks" }
+    ];
+
+    let currentLang = localStorage.getItem("elite_lang") || "ar";
+    let isLightMode = localStorage.getItem("elite_theme") === "light";
+    let activeCategory = "all";
     let selectedSlot = null;
     let cart = [];
 
-    function init() {
-      const today = new Date().toISOString().split("T")[0];
-      document.getElementById("booking-date").value = today;
+    function applyTheme() {
+      document.body.classList.toggle("light-mode", isLightMode);
+      const t = i18n[currentLang];
+      document.getElementById("theme-toggle").textContent = isLightMode ? t.themeToDark : t.themeToLight;
+    }
 
-      const roomsContainer = document.getElementById("rooms-container");
-      const roomSelect = document.getElementById("room-select");
+    function toggleTheme() {
+      isLightMode = !isLightMode;
+      localStorage.setItem("elite_theme", isLightMode ? "light" : "dark");
+      applyTheme();
+    }
 
-      rooms.forEach(room => {
-        roomsContainer.innerHTML += `
-          <div class="room-card">
-            <div>
-              <div class="room-tier">${room.tier}</div>
-              <h3>${room.name}</h3>
-              <ul class="room-specs">
-                ${room.specs.map(s => `<li>• ${s}</li>`).join("")}
-              </ul>
-            </div>
-            <div class="room-footer">
-              <div class="price">${room.price} جنيه <span>/ ساعة</span></div>
-              <button class="btn-outline" style="padding:0.45rem 1rem; font-size:0.85rem;" onclick="chooseRoom('${room.id}')">احجزها</button>
-            </div>
-          </div>
-        `;
-        roomSelect.innerHTML += `<option value="${room.id}">${room.name} — ${room.price}ج/ساعة</option>`;
+    function applyLang() {
+      const t = i18n[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.getElementById("lang-toggle").textContent = t.langToggle;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.innerHTML = t[key];
       });
 
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (t[key]) el.placeholder = t[key];
+      });
+
+      applyTheme();
+      renderRoomsAndSelect();
       renderTabs();
       renderSlots();
       renderMenu();
       updateSummary();
+      updateCartUI();
+    }
+
+    function toggleLang() {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      localStorage.setItem("elite_lang", currentLang);
+      applyLang();
+    }
+
+    function renderRoomsAndSelect() {
+      const t = i18n[currentLang];
+      const roomsContainer = document.getElementById("rooms-container");
+      const roomSelect = document.getElementById("room-select");
+      const previousRoom = roomSelect.value || "std-1";
+
+      roomsContainer.innerHTML = rooms.map(room => `
+        <div class="room-card">
+          <div>
+            <div class="room-tier">${room.tier[currentLang]}</div>
+            <h3>${room.name[currentLang]}</h3>
+            <ul class="room-specs">
+              ${room.specs[currentLang].map(s => `<li>• ${s}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="room-footer">
+            <div class="price">${room.price} ${t.currency} <span>${t.perHour}</span></div>
+            <button class="btn-outline" style="padding:0.45rem 1rem; font-size:0.85rem;" onclick="chooseRoom('${room.id}')">${t.bookRoom}</button>
+          </div>
+        </div>
+      `).join("");
+
+      roomSelect.innerHTML = rooms.map(room =>
+        `<option value="${room.id}">${room.name[currentLang]} — ${room.price} ${t.currency}${t.perHour}</option>`
+      ).join("");
+      roomSelect.value = previousRoom;
     }
 
     function chooseRoom(roomId) {
@@ -795,98 +1038,105 @@
       const booked = bookedSlots[roomId] || [];
 
       container.innerHTML = timeSlots.map(slot => {
-        const isBooked = booked.includes(slot);
-        const isSelected = selectedSlot === slot && !isBooked;
+        const isBooked = booked.includes(slot.key);
+        const isSelected = selectedSlot === slot.key && !isBooked;
         return `
           <button
             class="slot-btn ${isSelected ? "selected" : ""}"
             ${isBooked ? "disabled" : ""}
-            onclick="selectSlot('${slot}')"
+            onclick="selectSlot('${slot.key}')"
           >
-            ${slot}
+            ${slot[currentLang]}
           </button>
         `;
       }).join("");
     }
 
-    function selectSlot(slot) {
-      selectedSlot = slot;
+    function selectSlot(slotKey) {
+      selectedSlot = slotKey;
       renderSlots();
     }
 
     function updateSummary() {
+      const t = i18n[currentLang];
       const roomId = document.getElementById("room-select").value;
       const hours = parseInt(document.getElementById("hours-select").value, 10);
       const room = rooms.find(r => r.id === roomId);
       const total = room ? room.price * hours : 0;
-      document.getElementById("booking-total").textContent = `${total} جنيه`;
+      document.getElementById("booking-total").textContent = `${total} ${t.currency}`;
     }
 
     function confirmBooking() {
+      const t = i18n[currentLang];
       const roomId = document.getElementById("room-select").value;
       const date = document.getElementById("booking-date").value;
       const hours = document.getElementById("hours-select").value;
       const name = document.getElementById("customer-name").value.trim();
 
       if (!selectedSlot) {
-        alert("من فضلك اختر ميعاد بداية متاح أولاً.");
+        alert(t.alertSlot);
         return;
       }
       if (!name) {
-        alert("من فضلك اكتب اسمك لتأكيد الحجز.");
+        alert(t.alertName);
         return;
       }
 
       const room = rooms.find(r => r.id === roomId);
+      const slotObj = timeSlots.find(s => s.key === selectedSlot);
       const total = room.price * parseInt(hours, 10);
 
-      // Lock slot locally in demo to simulate double-booking prevention
       if (!bookedSlots[roomId]) bookedSlots[roomId] = [];
       bookedSlots[roomId].push(selectedSlot);
 
-      const message = `مرحباً إليت لاونج، عايز أأكد حجز غرفة:%0A- الغرفة: ${room.name}%0A- الاسم: ${name}%0A- التاريخ: ${date}%0A- الساعة: ${selectedSlot}%0A- المدة: ${hours} ساعة%0A- الإجمالي التقديري: ${total} جنيه`;
+      const message = currentLang === "ar"
+        ? `مرحباً إليت لاونج، عايز أأكد حجز غرفة:%0A- الغرفة: ${room.name.ar}%0A- الاسم: ${name}%0A- التاريخ: ${date}%0A- الساعة: ${slotObj.ar}%0A- المدة: ${hours} ساعة%0A- الإجمالي التقديري: ${total} جنيه`
+        : `Hi Elite Lounge, I'd like to confirm a room booking:%0A- Room: ${room.name.en}%0A- Name: ${name}%0A- Date: ${date}%0A- Time: ${slotObj.en}%0A- Duration: ${hours} hrs%0A- Estimated Total: ${total} EGP`;
 
       selectedSlot = null;
       renderSlots();
-
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
     }
 
     function renderTabs() {
       const container = document.getElementById("menu-tabs");
       container.innerHTML = categories.map(cat => `
-        <button class="tab-btn ${activeCategory === cat ? "active" : ""}" onclick="setCategory('${cat}')">${cat}</button>
+        <button class="tab-btn ${activeCategory === cat.key ? "active" : ""}" onclick="setCategory('${cat.key}')">${cat[currentLang]}</button>
       `).join("");
     }
 
-    function setCategory(cat) {
-      activeCategory = cat;
+    function setCategory(catKey) {
+      activeCategory = catKey;
       renderTabs();
       renderMenu();
     }
 
     function renderMenu() {
+      const t = i18n[currentLang];
       const q = document.getElementById("menu-search").value.trim().toLowerCase();
       const container = document.getElementById("menu-container");
 
       const filtered = menuItems.filter(item => {
-        const matchCat = activeCategory === "الكل" || item.cat === activeCategory;
-        const matchQ = item.name.toLowerCase().includes(q);
+        const matchCat = activeCategory === "all" || item.cat === activeCategory;
+        const matchQ = item.name.ar.toLowerCase().includes(q) || item.name.en.toLowerCase().includes(q);
         return matchCat && matchQ;
       });
 
-      container.innerHTML = filtered.map(item => `
-        <div class="menu-card">
-          <div>
-            <h4>${item.name}</h4>
-            <div class="menu-cat">${item.cat}</div>
+      container.innerHTML = filtered.map(item => {
+        const catObj = categories.find(c => c.key === item.cat);
+        return `
+          <div class="menu-card">
+            <div>
+              <h4>${item.name[currentLang]}</h4>
+              <div class="menu-cat">${catObj ? catObj[currentLang] : ""}</div>
+            </div>
+            <div class="menu-bottom">
+              <div class="price">${item.price} ${t.currency}</div>
+              <button class="add-btn" onclick="addToCart(${item.id})">${t.addBtn}</button>
+            </div>
           </div>
-          <div class="menu-bottom">
-            <div class="price">${item.price} جنيه</div>
-            <button class="add-btn" onclick="addToCart(${item.id})">+ إضافة</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function addToCart(id) {
@@ -909,22 +1159,23 @@
     }
 
     function updateCartUI() {
+      const t = i18n[currentLang];
       const count = cart.reduce((acc, i) => acc + i.qty, 0);
       const total = cart.reduce((acc, i) => acc + i.qty * i.price, 0);
       document.getElementById("cart-count").textContent = count;
-      document.getElementById("cart-total").textContent = `${total} جنيه`;
+      document.getElementById("cart-total").textContent = `${total} ${t.currency}`;
 
       const container = document.getElementById("cart-items");
       if (cart.length === 0) {
-        container.innerHTML = `<p style="color:var(--muted); text-align:center; margin-top:2rem;">السلة فارغة حالياً</p>`;
+        container.innerHTML = `<p style="color:var(--muted); text-align:center; margin-top:2rem;">${t.emptyCart}</p>`;
         return;
       }
 
       container.innerHTML = cart.map(item => `
         <div class="cart-item">
           <div>
-            <div style="font-weight:700; font-size:0.95rem;">${item.name}</div>
-            <div style="color:var(--accent); font-size:0.85rem;">${item.price * item.qty} جنيه</div>
+            <div style="font-weight:700; font-size:0.95rem;">${item.name[currentLang]}</div>
+            <div style="color:var(--accent); font-size:0.85rem;">${item.price * item.qty} ${t.currency}</div>
           </div>
           <div class="qty-controls">
             <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
@@ -941,18 +1192,22 @@
     }
 
     function sendOrder() {
+      const t = i18n[currentLang];
       if (cart.length === 0) {
-        alert("أضف مشروبات أو سناكس للسلة أولاً.");
+        alert(t.alertCart);
         return;
       }
-      const room = document.getElementById("order-room").value.trim() || "غير محدد";
+      const room = document.getElementById("order-room").value.trim() || (currentLang === "ar" ? "غير محدد" : "Unspecified");
       const total = cart.reduce((acc, i) => acc + i.qty * i.price, 0);
-      const lines = cart.map(i => `- ${i.name} × ${i.qty} = ${i.qty * i.price}ج`).join("%0A");
-      const msg = `طلب جديد من منيو البار:%0Aالغرفة/الاسم: ${room}%0A${lines}%0Aالإجمالي: ${total} جنيه`;
+      const lines = cart.map(i => `- ${i.name[currentLang]} × ${i.qty} = ${i.qty * i.price} ${t.currency}`).join("%0A");
+      const msg = currentLang === "ar"
+        ? `طلب جديد من منيو البار:%0Aالغرفة/الاسم: ${room}%0A${lines}%0Aالإجمالي: ${total} جنيه`
+        : `New bar order:%0ARoom/Name: ${room}%0A${lines}%0ATotal: ${total} EGP`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
     }
 
-    init();
+    document.getElementById("booking-date").value = new Date().toISOString().split("T")[0];
+    applyLang();
   </script>
 </body>
 </html>
